@@ -12,8 +12,9 @@ body {
             background: url('./images/bg.jpeg') no-repeat center center fixed;
             background-size: cover;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            justify-content: center; 
+            align-items: flex-start; 
+            padding-top: 30px; 
             min-height: 100vh;
             backdrop-filter: blur(10px);
 }
