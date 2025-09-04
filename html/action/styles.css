@@ -1,0 +1,338 @@
+/* 基础样式重置与全局动作风设定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1a; /* 深色背景突出动作元素 */
+    color: #f5f5f5;
+    font-family: 'Arial', 'Helvetica', sans-serif; /* 硬朗无衬线字体，匹配动作感 */
+    background-image: 
+        radial-gradient(circle at 30% 40%, rgba(180, 30, 30, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 70% 60%, rgba(200, 50, 50, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+    line-height: 1.7;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: url('../../images/bg.jpeg') no-repeat center center;
+    background-size: cover;
+    filter: blur(12px);
+    transform: scale(1.03); /* 避免边缘可见 */
+    z-index: -1; /* 保证在内容后面 */
+    will-change: transform;
+}
+/* 主容器样式 - 硬朗边框+动态阴影 */
+#box {
+    text-align: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #2d2d2d 0%, #1f1f1f 100%); /* 深灰渐变，增强质感 */
+    border-radius: 4px; /* 小弧度边框，避免柔和感 */
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 10px rgba(200, 50, 50, 0.2);
+    margin-top: 35px;
+    margin-bottom: 55px;
+    border: 1px solid rgba(200, 50, 50, 0.3); /* 红色细边框，暗示热血感 */
+}
+
+/* 导航栏样式 - 模拟动作电影海报标题栏 */
+#nav {
+    font: 26px/2.2em "Impact", "Arial Black", sans-serif; /* 粗体字体，增强力量感 */
+    letter-spacing: 1px;
+    background: rgba(30, 30, 30, 0.9);
+    padding: 12px 0;
+    margin-bottom: 25px;
+    border-radius: 2px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 导航栏动态光效 - 模拟动作片镜头闪光 */
+#nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+#nav:hover::before {
+    left: 150%;
+}
+
+#nav a {
+    color: #e0e0e0;
+    margin: 0 20px;
+    padding: 4px 8px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); /* 快起快落动画，匹配动作节奏 */
+}
+
+/* 导航链接下划线 - 红色动态效果 */
+#nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #e63946; /* 热血红色 */
+    transition: width 0.3s ease;
+}
+
+#nav a:hover {
+    color: #ffffff;
+    text-decoration: none;
+    text-shadow: 0 0 12px rgba(230, 57, 70, 0.4);
+    transform: translateY(-1px); /* 轻微上浮，增强交互感 */
+}
+
+#nav a:hover::after {
+    width: 100%;
+}
+
+/* 当前选中导航项（动作）高亮 */
+#nav strong {
+    color: #ffffff;
+    margin: 0 20px;
+    padding: 4px 8px;
+    text-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+    border-bottom: 2px solid #e63946;
+}
+
+/* 面包屑导航 - 简洁引导，不抢焦点 */
+#bread {
+    padding: 10px 15px;
+    border-bottom: 1px rgba(200, 50, 50, 0.2) dotted;
+    text-align: left;
+    color: #b0b0b0;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+#bread a {
+    color: #b0b0b0;
+    transition: color 0.3s ease;
+}
+
+#bread a:hover {
+    color: #e63946;
+    text-decoration: none;
+}
+
+#bread strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* 标题样式 - 动作片海报感标题 */
+h1 {
+    font: 42px/1.4em "Impact", "Arial Black", sans-serif;
+    color: #e63946; /* 主标题红色，突出热血感 */
+    margin: 35px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    position: relative;
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+/* 标题下红色装饰线 */
+h1::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 3px;
+    background-color: #e63946;
+    margin: 12px auto 0;
+    border-radius: 1px;
+}
+
+h2 {
+    font-size: 26px;
+    color: #f5f5f5;
+    width: 70%;
+    border-bottom: 1px rgba(200, 50, 50, 0.2) solid;
+    margin: 45px auto 22px;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: left;
+    font-weight: 700;
+}
+
+/* 二级标题左侧红色短竖线 */
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background-color: #e63946;
+    margin-right: 10px;
+}
+
+/* 通用链接样式 */
+a {
+    text-decoration: none;
+    color: #e63946;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #ff6b72;
+    text-shadow: 0 0 10px rgba(230, 57, 70, 0.3);
+    text-decoration: none;
+}
+
+/* 图片样式 - 模拟动作片海报质感 */
+img {
+    border-radius: 2px; /* 小弧度，保持硬朗 */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8), 0 0 8px rgba(230, 57, 70, 0.15);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+/* 图片悬停效果 - 快速放大，匹配动作节奏 */
+img:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9), 0 0 15px rgba(230, 57, 70, 0.3);
+}
+
+/* 通栏Banner图 */
+.banner {
+    width: 100%;
+    max-width: 1050px;
+    height: auto;
+    margin: 0 auto 30px;
+    display: block;
+    border-radius: 3px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.9), 0 0 12px rgba(230, 57, 70, 0.2);
+}
+
+/* 电影详情页主题图 */
+.theme {
+    max-width: 820px;
+    height: auto;
+    display: block;
+    margin: 35px auto;
+    border: 1px solid rgba(230, 57, 70, 0.3);
+}
+
+/* 段落文本样式 - 清晰易读，突出信息 */
+p {
+    margin: 16px 0;
+    font-size: 17px;
+    color: #e0e0e0;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 动作片海报列表图 */
+.pics {
+    width: 100%;
+    max-width: 310px;
+    height: auto;
+    margin: 18px;
+    display: inline-block;
+    vertical-align: top;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border: 1px solid rgba(230, 57, 70, 0.25);
+}
+
+.pics:hover {
+    transform: scale(1.06) translateY(-8px);
+    border-color: #e63946;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.95), 0 0 20px rgba(230, 57, 70, 0.4);
+}
+
+/* 剧情简介文本样式 - 突出重点，增强阅读感 */
+.intro {
+    font: 17px/1.8em "Arial", "Helvetica", sans-serif;
+    width: 72%;
+    margin: 28px auto;
+    text-align: left;
+    color: #e0e0e0;
+    line-height: 1.8;
+    padding: 22px;
+    background-color: rgba(30, 30, 30, 0.6);
+    border-left: 4px solid #e63946; /* 左侧红色粗边框，强化动作感 */
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* 页脚样式 - 沉稳收尾 */
+#footer {
+    margin-top: 60px;
+    padding: 22px;
+    border-top: 1px solid rgba(230, 57, 70, 0.2);
+    color: #a0a0a0;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+}
+
+/* 分割线样式 - 红色渐变，增强主题感 */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(230, 57, 70, 0.3), transparent);
+    margin: 35px 0;
+}
+
+/* 响应式设计 - 适配移动设备 */
+@media (max-width: 768px) {
+    #box {
+        width: 96%;
+        padding: 15px;
+        margin-top: 25px;
+        margin-bottom: 40px;
+    }
+    
+    #nav {
+        font-size: 20px;
+        padding: 10px 0;
+    }
+    
+    #nav a, #nav strong {
+        margin: 0 10px;
+    }
+    
+    h1 {
+        font-size: 34px;
+        letter-spacing: 1px;
+    }
+    
+    h2 {
+        font-size: 22px;
+        width: 92%;
+    }
+    
+    .intro {
+        width: 92%;
+        padding: 18px;
+    }
+    
+    .pics {
+        max-width: 260px;
+        margin: 12px auto;
+        display: block; /* 移动端垂直排列海报 */
+    }
+    
+    .banner {
+        max-width: 100%;
+        margin-bottom: 25px;
+    }
+}

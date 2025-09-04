@@ -1,0 +1,341 @@
+/* 基础样式重置与全局剧情风设定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #2c2825; /* 暖深色背景，营造沉静氛围 */
+    color: #f0ebe4;
+    font-family: 'Georgia', 'Times New Roman', serif; /* 衬线字体，增强人文感与叙事感 */
+    background-image: 
+        radial-gradient(circle at 25% 35%, rgba(120, 90, 60, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 75% 65%, rgba(100, 80, 50, 0.1) 0%, transparent 38%);
+    background-attachment: fixed;
+    line-height: 1.8;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: url('../../images/bg.jpeg') no-repeat center center;
+    background-size: cover;
+    filter: blur(12px);
+    transform: scale(1.03); /* 避免边缘可见 */
+    z-index: -1; /* 保证在内容后面 */
+    will-change: transform;
+}
+/* 主容器样式 - 柔和质感，模拟剧情片胶片感 */
+#box {
+    text-align: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px;
+    background: linear-gradient(150deg, #3d3731 0%, #2d2925 100%); /* 暖棕渐变，传递细腻感 */
+    border-radius: 6px; /* 适中弧度，避免生硬 */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), 0 0 12px rgba(120, 90, 60, 0.15);
+    margin-top: 32px;
+    margin-bottom: 52px;
+    border: 1px solid rgba(120, 90, 60, 0.25); /* 暖棕细边框，增强复古感 */
+}
+
+/* 导航栏样式 - 低调引导，不抢剧情焦点 */
+#nav {
+    font: 24px/2.1em "Palatino", "Georgia", serif; /* 优雅衬线字体，匹配剧情片调性 */
+    letter-spacing: 0.5px;
+    background: rgba(35, 32, 28, 0.92);
+    padding: 14px 0;
+    margin-bottom: 28px;
+    border-radius: 4px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 导航栏动态光效 - 柔和渐变，模拟胶片光晕 */
+#nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transition: left 0.8s ease-in-out;
+}
+
+#nav:hover::before {
+    left: 160%;
+}
+
+#nav a {
+    color: #d0c8be;
+    margin: 0 18px;
+    padding: 5px 9px;
+    position: relative;
+    transition: all 0.4s ease; /* 缓慢过渡，符合剧情片节奏 */
+}
+
+/* 导航链接下划线 - 暖棕柔和效果 */
+#nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #b08d57; /* 暖金色，传递温情 */
+    transition: width 0.4s ease;
+}
+
+#nav a:hover {
+    color: #f0ebe4;
+    text-decoration: none;
+    text-shadow: 0 0 10px rgba(180, 140, 80, 0.25);
+    transform: translateY(-1px); /* 轻微上浮，增强交互温度 */
+}
+
+#nav a:hover::after {
+    width: 100%;
+}
+
+/* 当前选中导航项（剧情）高亮 */
+#nav strong {
+    color: #f0ebe4;
+    margin: 0 18px;
+    padding: 5px 9px;
+    text-shadow: 0 0 12px rgba(180, 140, 80, 0.3);
+    border-bottom: 1px solid #b08d57;
+}
+
+/* 面包屑导航 - 复古引导，贴合剧情叙事感 */
+#bread {
+    padding: 11px 16px;
+    border-bottom: 1px rgba(120, 90, 60, 0.2) dotted;
+    text-align: left;
+    color: #b0a89e;
+    font-size: 14px;
+    margin-bottom: 24px;
+    font-family: 'Arial', sans-serif; /* 小字体用无衬线，保证清晰 */
+}
+
+#bread a {
+    color: #b0a89e;
+    transition: color 0.4s ease;
+}
+
+#bread a:hover {
+    color: #b08d57;
+    text-decoration: none;
+}
+
+#bread strong {
+    color: #f0ebe4;
+    font-weight: 500;
+}
+
+/* 标题样式 - 剧情片海报式标题，突出叙事感 */
+h1 {
+    font: 40px/1.5em "Palatino", "Georgia", serif;
+    color: #b08d57; /* 暖金色主标题，传递经典感 */
+    margin: 38px 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    position: relative;
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+/* 标题下暖棕装饰线 */
+h1::after {
+    content: '';
+    display: block;
+    width: 65%;
+    height: 2px;
+    background-color: #b08d57;
+    margin: 14px auto 0;
+    border-radius: 1px;
+}
+
+h2 {
+    font-size: 25px;
+    color: #f0ebe4;
+    width: 70%;
+    border-bottom: 1px rgba(120, 90, 60, 0.2) solid;
+    margin: 48px auto 24px;
+    padding-bottom: 11px;
+    position: relative;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* 二级标题左侧暖棕短竖线 */
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 65%;
+    background-color: #b08d57;
+    margin-right: 12px;
+}
+
+/* 通用链接样式 */
+a {
+    text-decoration: none;
+    color: #b08d57;
+    transition: all 0.4s ease;
+}
+
+a:hover {
+    color: #d4b87a;
+    text-shadow: 0 0 8px rgba(180, 140, 80, 0.2);
+    text-decoration: none;
+}
+
+/* 图片样式 - 模拟剧情片胶片质感 */
+img {
+    border-radius: 4px; /* 柔和弧度，传递细腻感 */
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.75), 0 0 10px rgba(120, 90, 60, 0.18);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid rgba(120, 90, 60, 0.3);
+}
+
+/* 图片悬停效果 - 缓慢放大，贴合剧情片舒缓节奏 */
+img:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: 0 11px 28px rgba(0, 0, 0, 0.8), 0 0 16px rgba(120, 90, 60, 0.25);
+}
+
+/* 通栏Banner图 */
+.banner {
+    width: 100%;
+    max-width: 1020px;
+    height: auto;
+    margin: 0 auto 32px;
+    display: block;
+    border-radius: 5px;
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.8), 0 0 14px rgba(120, 90, 60, 0.2);
+}
+
+/* 电影详情页主题图 */
+.theme {
+    max-width: 800px;
+    height: auto;
+    display: block;
+    margin: 38px auto;
+    border: 1px solid rgba(120, 90, 60, 0.35);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8), 0 0 12px rgba(120, 90, 60, 0.22);
+}
+
+/* 段落文本样式 - 清晰易读，突出剧情信息 */
+p {
+    margin: 18px 0;
+    font-size: 17px;
+    color: #d0c8be;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 剧情片海报列表图 */
+.pics {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 20px;
+    display: inline-block;
+    vertical-align: top;
+    transition: all 0.5s ease;
+    border: 1px solid rgba(120, 90, 60, 0.3);
+}
+
+.pics:hover {
+    transform: scale(1.04) translateY(-7px);
+    border-color: #b08d57;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.85), 0 0 18px rgba(120, 90, 60, 0.3);
+}
+
+/* 剧情简介文本样式 - 突出叙事感，增强阅读沉浸感 */
+.intro {
+    font: 17px/1.9em "Georgia", "Times New Roman", serif;
+    width: 72%;
+    margin: 30px auto;
+    text-align: left;
+    color: #d0c8be;
+    line-height: 1.9;
+    padding: 24px;
+    background-color: rgba(35, 32, 28, 0.55);
+    border-left: 3px solid #b08d57; /* 左侧暖棕边框，强化剧情感 */
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* 页脚样式 - 沉稳收尾，贴合剧情片落幕感 */
+#footer {
+    margin-top: 65px;
+    padding: 24px;
+    border-top: 1px solid rgba(120, 90, 60, 0.25);
+    color: #a0988e;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+}
+
+/* 分割线样式 - 暖棕渐变，增强主题统一性 */
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(120, 90, 60, 0.25), transparent);
+    margin: 38px 0;
+}
+
+/* 响应式设计 - 适配移动设备，保持剧情感 */
+@media (max-width: 768px) {
+    #box {
+        width: 96%;
+        padding: 18px;
+        margin-top: 25px;
+        margin-bottom: 45px;
+    }
+    
+    #nav {
+        font-size: 19px;
+        padding: 12px 0;
+    }
+    
+    #nav a, #nav strong {
+        margin: 0 9px;
+    }
+    
+    h1 {
+        font-size: 32px;
+        letter-spacing: 0.8px;
+    }
+    
+    h2 {
+        font-size: 22px;
+        width: 92%;
+    }
+    
+    .intro {
+        width: 92%;
+        padding: 20px;
+        line-height: 1.8;
+    }
+    
+    .pics {
+        max-width: 250px;
+        margin: 15px auto;
+        display: block; /* 移动端垂直排列海报，突出单张海报故事感 */
+    }
+    
+    .banner {
+        max-width: 100%;
+        margin-bottom: 28px;
+    }
+}

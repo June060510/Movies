@@ -1,0 +1,321 @@
+/* 基础样式重置与全局设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0e27;
+    color: #e0e0ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(30, 41, 100, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(50, 20, 120, 0.2) 0%, transparent 40%);
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+
+/* 全屏模糊背景层：固定定位、铺满视口并模糊处理 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: url('../../images/bg.jpeg') no-repeat center center;
+    background-size: cover;
+    filter: blur(12px);
+    transform: scale(1.03); /* 避免边缘可见 */
+    z-index: -1; /* 保证在内容后面 */
+    will-change: transform;
+}
+/* 主容器样式 */
+#box {
+    text-align: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: linear-gradient(135deg, #121a40 0%, #0d1229 100%);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 0, 20, 0.8), 0 0 60px rgba(0, 100, 255, 0.1);
+    margin-top: 30px;
+    margin-bottom: 50px;
+    border: 1px solid rgba(60, 100, 255, 0.3);
+    position: relative; /* place above the fixed blurred background */
+    z-index: 1;
+}
+
+/* 导航样式 */
+#nav {
+    font: 26px/2em "微软雅黑", "Microsoft YaHei", sans-serif;
+    background: rgba(15, 25, 65, 0.8);
+    padding: 15px 0;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 40, 0.5);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(60, 100, 255, 0.2);
+}
+
+#nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(60, 160, 255, 0.8), transparent);
+}
+
+#nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(60, 160, 255, 0.8), transparent);
+}
+
+#nav a {
+    color: #b0c0ff;
+    margin: 0 18px;
+    padding: 5px 10px;
+    position: relative;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(60, 160, 255, 0.2);
+}
+
+#nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: #40a0ff;
+    transition: width 0.3s ease;
+}
+
+#nav a:hover {
+    color: #70c0ff;
+    text-decoration: none;
+    text-shadow: 0 0 15px rgba(60, 160, 255, 0.5);
+}
+
+#nav a:hover::after {
+    width: 100%;
+}
+
+#nav strong {
+    color: #70c0ff;
+    margin: 0 18px;
+    padding: 5px 10px;
+    text-shadow: 0 0 15px rgba(60, 160, 255, 0.5);
+    border-bottom: 1px solid #40a0ff;
+}
+
+/* 面包屑导航 */
+#bread {
+    padding: 10px 15px;
+    border-bottom: 1px rgba(60, 100, 255, 0.2) dotted;
+    text-align: left;
+    color: #8899cc;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#bread a {
+    color: #8899cc;
+    transition: color 0.3s;
+}
+
+#bread a:hover {
+    color: #70c0ff;
+    text-decoration: none;
+}
+
+#bread strong {
+    color: #b0c0ff;
+}
+
+/* 标题样式 */
+h1 {
+    font: 40px/1.5em "微软雅黑", "Microsoft YaHei", sans-serif;
+    color: #70c0ff;
+    margin: 30px 0;
+    text-shadow: 0 0 20px rgba(60, 160, 255, 0.5);
+    position: relative;
+    display: inline-block;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #40a0ff, transparent);
+    margin: 10px auto 0;
+}
+
+h2 {
+    font-size: 26px;
+    color: #a0c0ff;
+    width: 70%;
+    border-bottom: 1px rgba(60, 100, 255, 0.2) solid;
+    margin: 40px auto 20px;
+    padding-bottom: 10px;
+    position: relative;
+    text-align: left;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background-color: #40a0ff;
+}
+
+/* 链接样式 */
+a {
+    text-decoration: none;
+    color: #70c0ff;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #a0d0ff;
+    text-shadow: 0 0 15px rgba(60, 160, 255, 0.5);
+    text-decoration: none;
+}
+
+/* 图片样式 */
+img {
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0, 0, 40, 0.6), 0 0 15px rgba(60, 100, 255, 0.1);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid rgba(60, 100, 255, 0.2);
+}
+
+img:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 12px 25px rgba(0, 0, 40, 0.7), 0 0 25px rgba(60, 100, 255, 0.2);
+}
+
+.banner {
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin: 0 auto 30px;
+    display: block;
+    border-radius: 8px;
+}
+
+.theme {
+    max-width: 800px;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    border: 1px solid rgba(60, 100, 255, 0.3);
+}
+
+/* 段落文本样式 */
+p {
+    margin: 15px 0;
+    font-size: 17px;
+    color: #ccd0e0;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 电影列表图片样式 */
+.pics {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 15px;
+    display: inline-block;
+    vertical-align: top;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(60, 100, 255, 0.2);
+}
+
+.pics:hover {
+    transform: scale(1.05) translateY(-8px);
+    border-color: rgba(60, 160, 255, 0.5);
+    box-shadow: 0 15px 30px rgba(0, 0, 40, 0.8), 0 0 30px rgba(60, 160, 255, 0.3);
+}
+
+/* 介绍文本样式 */
+.intro {
+    font: 17px/1.8em "微软雅黑", "Microsoft YaHei", sans-serif;
+    width: 70%;
+    margin: 25px auto;
+    text-align: left;
+    color: #ccd0e0;
+    line-height: 1.8;
+    padding: 20px;
+    background-color: rgba(15, 25, 65, 0.3);
+    border-left: 3px solid #40a0ff;
+    border-radius: 0 4px 4px 0;
+}
+
+/* 页脚样式 */
+#footer {
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid rgba(60, 100, 255, 0.2);
+    color: #8899cc;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(60, 100, 255, 0.3), transparent);
+    margin: 30px 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #box {
+        width: 95%;
+        padding: 10px;
+    }
+    
+    #nav {
+        font-size: 20px;
+    }
+    
+    #nav a, #nav strong {
+        margin: 0 8px;
+    }
+    
+    h1 {
+        font-size: 32px;
+    }
+    
+    h2 {
+        font-size: 22px;
+        width: 90%;
+    }
+    
+    .intro {
+        width: 90%;
+        padding: 15px;
+    }
+    
+    .pics {
+        max-width: 250px;
+        margin: 10px auto;
+        display: block;
+    }
+}
